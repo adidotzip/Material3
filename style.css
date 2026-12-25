@@ -1012,3 +1012,46 @@ ytmusic-player-bar #progress-bar #sliderContainer {
   margin: 0 !important;
   width: 100% !important;
 }
+
+
+/* ---------- Rendering fallbacks & lighter mobile glass ---------- */
+/* Smaller blur regions are cheaper to composite on compact/mobile viewports. */
+@media (max-width: 700px) {
+  ytmusic-app-layout #nav-bar-background,
+  ytmusic-tabs,
+  ytmusic-tabs.stuck,
+  ytmusic-search-page ytmusic-tabs,
+  ytmusic-search-page ytmusic-tabs.stuck,
+  ytmusic-browse-response ytmusic-tabs.stuck {
+    -webkit-backdrop-filter: blur(16px) saturate(130%);
+    backdrop-filter: blur(16px) saturate(130%);
+  }
+}
+
+/* Respect platform transparency preferences and avoid unnecessary blur work. */
+@media (prefers-reduced-transparency: reduce) {
+  ytmusic-app-layout #nav-bar-background,
+  ytmusic-tabs,
+  ytmusic-tabs.stuck,
+  ytmusic-search-page ytmusic-tabs,
+  ytmusic-search-page ytmusic-tabs.stuck,
+  ytmusic-browse-response ytmusic-tabs.stuck {
+    background: var(--m3c-surface-container) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Solid-surface fallback for browsers without backdrop-filter support. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  ytmusic-app-layout #nav-bar-background,
+  ytmusic-tabs,
+  ytmusic-tabs.stuck,
+  ytmusic-search-page ytmusic-tabs,
+  ytmusic-search-page ytmusic-tabs.stuck,
+  ytmusic-browse-response ytmusic-tabs.stuck {
+    background: var(--m3c-surface-container) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
